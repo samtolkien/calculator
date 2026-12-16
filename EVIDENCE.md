@@ -41,9 +41,16 @@ Command:  python -m pytest -v
 Outcome:  7 passed
 Saved log path: evidence/local-after.txt
  
-- Failing/passing CI runs: URL: https://github.com/samtolkien/calculator/actions/runs/49396330044/job/152033819661 
+- Failing/passing CI runs: 
+Failing:
+URL: https://github.com/samtolkien/calculator/actions/runs/49396330044/job/152033819661 
 Outcome: 1 failed 6 passed, 
 Saved files: evidence/ci_before.png and evidence/ci-before.txt
+
+Passing:
+URL: https://github.com/samtolkien/calculator/actions/runs/49835620255/job/153555139059
+Outcome: 7 passed
+Saved files: evidence/ci_after.png
 - CI diagnosis: 
 Event: Push to coursework branch 
 Runner: ubuntu-latest (Python 3.11.18) 
@@ -70,7 +77,7 @@ the calculator responds with the correct error first as each error has its own r
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in
+- Common check script: [path and invocation used locally and in CI]
 - Prerequisites and hook installation: [commands or README reference]
 - Blocked commit attempt: [short transcript, base commit and working-tree state]
 - Permitted commit after the fix: [short transcript and resulting hash]
