@@ -18,9 +18,9 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 64837a0e0140198072c264f8bbe88bbb6d4c5ef3
 - Reused lab files, tests and examples: calculator.py / test_calculator.py / run.sh / check.sh
-- Feature branch and PR: coursework,  PRc pending [name, URL and saved PR file in evidence/]
+- Feature branch and PR: coursework,  PR pending [name, URL and saved PR file in evidence/]
 - Self-review: Pending Step 4 [what you checked in the diff and the outcome]
-cc
+
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
@@ -80,7 +80,7 @@ the calculator responds with the correct error first as each error has its own r
 - Common check script: check.sh
 Local invocation: ./check.sh
 CI invocation: bash ./check.sh
-Script runs the pytest and returns a non zero exit status if test fails
+Script runs pytest and returns a non-zero exit status if test fails
 - Prerequisites and hook installation: [commands or README reference]
 Python and pytest must be installed
 Activate environment with: source /opt/python-venv/sccm-4910/bin/activate
@@ -97,7 +97,7 @@ Transcript:
 platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
 cachedir: .pytest_cache
 rootdir: /home/tolkien/h-drive/calculator
-collected 7 items / 1 error                                                                                                                                                            
+collected 7 items / 1 error
 
 ======================================================================================== ERRORS ========================================================================================
 ________________________________________________________________________ ERROR collecting test_hook_failure.py _________________________________________________________________________
@@ -110,6 +110,29 @@ ERROR test_hook_failure.py - assert 1 == 2
 =================================================================================== 1 error in 0.22s ===================================================================================
 Therefore the hook blocked the commit
 - Permitted commit after the fix: [short transcript and resulting hash]
+Resulting hash: e0e08f1a0124626d84be0eae8135737d87ca8219
+Transcript:
+git commit -m "Add pre-commit hook and evidence"
+=== Calculator quality gate ===
+================================================================================= test session starts ==================================================================================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/tolkien/h-drive/calculator
+collected 7 items
+
+test_calculator.py::test_add PASSED                                                                                                                                              [ 14%]
+test_calculator.py::test_divide PASSED                                                                                                                                           [ 28%]
+test_calculator.py::test_subtract PASSED                                                                                                                                         [ 42%]
+test_calculator.py::test_multiply PASSED                                                                                                                                         [ 57%]
+test_calculator.py::test_divide_uneven PASSED                                                                                                                                    [ 71%]
+test_calculator.py::test_circleArea PASSED                                                                                                                                       [ 85%]
+test_calculator.py::test_processCalculation PASSED                                                                                                                               [100%]
+
+================================================================================== 7 passed in 0.06s ===================================================================================
+QUALITY GATE PASSED
+[coursework e0e08f1] Add pre-commit hook and evidence
+ 2 files changed, 39 insertions(+), 3 deletions(-)
+ create mode 100644 hooks/pre-commit
 
 - Hook limitations and independent CI checks: [your explanation]
 The local pre-commit hook can be bypassed or disabled, therefore cannot be the sole quality check. 
