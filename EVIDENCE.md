@@ -20,7 +20,7 @@ submit the final CI run as a separate PDF or screenshot.
 - Reused lab files, tests and examples: calculator.py / test_calculator.py / run.sh / check.sh
 - Feature branch and PR: coursework,  PRc pending [name, URL and saved PR file in evidence/]
 - Self-review: Pending Step 4 [what you checked in the diff and the outcome]
-
+cc
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
@@ -28,7 +28,7 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: R5, test_processCalculation in test_calculator.py
 - Expected result and actual failure: Expected result - ("OK", 5, "") Actual - NotImplementedError because the function still contains this placeholder
-- Before/fix commits: Before: 19a8a362c62115513c182b8285bd96b3d8b4d744 Fix: 655727322db40029b0aebc63809a152d795029dc
+- Before/fix commits: Before: 19a8a362c62115513c182b8285bd96b3d8b4d744 Fix: 655727322db40029b0aebc63809a152d795029dc 
 - Failing/passing local runs: 
 Failing:
 Command:  python -m pytest -v 
@@ -61,7 +61,7 @@ numerical values.
 I then used if statements to ensure there was no division by 0 which carries third most importance, so when the operation was divide I checked whether the b_text is 0. 
 Following validation, I used if statements for when each of the four operations are inputted, and their respective function would be called, with parameters of the 
 a_text and b_text. A variable 'result' is used to store the result of each function called. This value is then returned with the tuple ("OK", result, "") as long as there
-are no errors. 
+are no errors.
 I then added to the test_calculator with assertions to check whether each part of the batch calculator was working as expected and returned the correct tuples, this consisted of 
 checking each operation function, whether the surrounding  whitespace is removed successfully and still provide the correct results. Further, it checked whether the calculator 
 successfully supports negative values and contain a negative value in the result. It also checked whether the program responds correctly to invalid numbers such as a word instead of 
