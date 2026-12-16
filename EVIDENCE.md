@@ -77,12 +77,44 @@ the calculator responds with the correct error first as each error has its own r
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
+- Common check script: check.sh
+Local invocation: ./check.sh
+CI invocation: bash ./check.sh
+Script runs the pytest and returns a non zero exit status if test fails
 - Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+Python and pytest must be installed
+Activate environment with: source /opt/python-venv/sccm-4910/bin/activate
+Install hook with: cp hooks/pre-commit .git/hooks/pre-commit
+Give it executable permissions: chmod +x .git/hooks/pre-commit
+The hook runs check.sh before allowing the commit
+- Blocked commit attempt: 
+Base commit - 7dbb4f1c89b8ecbd2a7558809676f01755236b28
+Working-tree state: hooks/pre-commit newly created and staged. test_hook_failure.py is a temporary failing test and was staged to trigger the hook
+Transcript:
+(sccm-4910) tolkien@vdi-scc-sfl-021:~/h-drive/calculator$ git commit -m "Check failing test blocks commit"
+=== Calculator quality gate ===
+================================================================================= test session starts ==================================================================================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/tolkien/h-drive/calculator
+collected 7 items / 1 error                                                                                                                                                            
 
+======================================================================================== ERRORS ========================================================================================
+________________________________________________________________________ ERROR collecting test_hook_failure.py _________________________________________________________________________
+test_hook_failure.py:1: in <module>
+    assert 1 == 2
+E   assert 1 == 2
+=============================================================================== short test summary info ================================================================================
+ERROR test_hook_failure.py - assert 1 == 2
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+=================================================================================== 1 error in 0.22s ===================================================================================
+Therefore the hook blocked the commit
+- Permitted commit after the fix: [short transcript and resulting hash]
+
+- Hook limitations and independent CI checks: [your explanation]
+The local pre-commit hook can be bypassed or disabled, therefore cannot be the sole quality check. 
+An independent check is run through github actions by running check.sh following pushes or pull requests.
+This means that tests are still checked remotely even if the hook is bypassed or disabled
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
