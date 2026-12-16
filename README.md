@@ -1,8 +1,17 @@
-#Calculator
-A Python 3 calculator used from the Terminal, built step by step in SCCM4910.
+# Calculator coursework
+A Python 3 calculator used from the Terminal, developed in SCCM4910.
+The coursework is an extension of work already completed during practical sessions.
+The main aim is to create a batch Calculator which is able to process a file of calculations.
+The calculations will be read from a CSV file and an output CSV file will be produced with the results
 
-## What it will do
-Add, subtract, multiply and divide two numbers; display the result.
+## Acceptance criteria
+- Ability to perform addition, subtraction, multiplication and division
+- Support positive/negative integers, ordinary decimals and zero where valid
+- Handle invalid numbers and unsupported operations
+- Detect division by 0 and produce an error message
+- Produce an output CSV containing status, result and error code for each calculation
+- Keep passing through the CSV even when errors occur  with individual calculations
+- Keep the functionality of the original calculator 
 
 ## How to run it
 Run: ./run.sh
@@ -32,7 +41,7 @@ To access the correct directory:
 cd ~/h-drive/calculator
 
 Command for the test:
-./ check.sh
+./check.sh
 
 Expected passing result: 
 === Calculator quality gate ===
@@ -54,8 +63,26 @@ QUALITY GATE PASSED
 To confirm exit status:
 echo $?
 
-Why - because the passed test may not mean the program is running exactly as intended
 
 
+
+## AI and sources
+
+AI:
+-  understanding the coursework steps and requirements
+-  clarify programming concepts
+-  discuss ideas and possible approaches
+
+All implementation and testing work was completed independently
+
+Acknowledgement of lab material:
+What was made in labs:
+calculator.py
+test_calculator.py
+run.sh
+check.sh
+Dockerfile
+requirements-dev.txt
+Calculator CI workflows
 
 
