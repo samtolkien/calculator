@@ -28,22 +28,22 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: R5, test_processCalculation in test_calculator.py
 - Expected result and actual failure: Expected result - ("OK", 5, "") Actual - NotImplementedError because the function still contains this placeholder
-- Before/fix commits: Before: 19a8a362c62115513c182b8285bd96b3d8b4d744
+- Before/fix commits: Before: 19a8a362c62115513c182b8285bd96b3d8b4d744 Fix: 655727322db40029b0aebc63809a152d795029dc
 - Failing/passing local runs: 
 Failing:
 Command:  python -m pytest -v 
-Outcome:  1 failed, 6 passed  
+Outcome:  1 failed, 6 passed
 Saved log path: evidence/local-before.txt 
 Screenshot: evidence/failing_batch_test.png
 
 Passing:
 Command:  python -m pytest -v
-Outcome:  7 passed  
+Outcome:  7 passed
 Saved log path: evidence/local-after.txt
  
 - Failing/passing CI runs: URL: https://github.com/samtolkien/calculator/actions/runs/49396330044/job/152033819661 
 Outcome: 1 failed 6 passed, 
-Saved files: evidence/ci_before.png and evidence/ci-before.txt  
+Saved files: evidence/ci_before.png and evidence/ci-before.txt
 - CI diagnosis: 
 Event: Push to coursework branch 
 Runner: ubuntu-latest (Python 3.11.18) 
