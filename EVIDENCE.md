@@ -95,7 +95,7 @@ the calculator responds with the correct error first as each error has its own r
 Local invocation: ./check.sh
 CI invocation: bash ./check.sh
 Script runs pytest and returns a non-zero exit status if test fails
-- Prerequisites and hook installation: [commands or README reference]
+- Prerequisites and hook installation:
 Python and pytest must be installed
 Activate environment with: source /opt/python-venv/sccm-4910/bin/activate
 Install hook with: cp hooks/pre-commit .git/hooks/pre-commit
@@ -123,7 +123,7 @@ ERROR test_hook_failure.py - assert 1 == 2
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 =================================================================================== 1 error in 0.22s ===================================================================================
 Therefore the hook blocked the commit
-- Permitted commit after the fix: [short transcript and resulting hash]
+- Permitted commit after the fix:
 Resulting hash: e0e08f1a0124626d84be0eae8135737d87ca8219
 Transcript:
 git commit -m "Add pre-commit hook and evidence"
@@ -148,7 +148,7 @@ QUALITY GATE PASSED
  2 files changed, 39 insertions(+), 3 deletions(-)
  create mode 100644 hooks/pre-commit
 
-- Hook limitations and independent CI checks: [your explanation]
+- Hook limitations and independent CI checks:
 The local pre-commit hook can be bypassed or disabled, therefore cannot be the sole quality check. 
 An independent check is run through github actions by running check.sh following pushes or pull requests.
 This means that tests are still checked remotely even if the hook is bypassed or disabled
@@ -173,11 +173,26 @@ INVALID_NUMBER x2
 DIVISION_BY_ZERO
 UNKNOWN_OPERATION
 
- [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Container build/run commands and image tag:
+Command: docker build -t calculator:1.0 .
+Image tag: calculator:1.0
+Normal CSV run command: docker run --rm -v "$(pwd)/data:/data" -v "$(pwd)/evidence/docker:/output" calculator:1.0 /data/normal.csv /output/normal-results.csv
+Mixed CSV run command: docker run --rm -v "$(pwd)/data:/data" -v "$(pwd)/evidence/docker:/output" calculator:1.0 /data/mixed.csv /output/mixed-results.csv
+- Input/output transfer:
+The data directory is mounted inside the container "/data", therefore the container can read the input CSV files
+My evidence/docker directory is mounted in "/output" , allowing the generated CSVs to be outputted back to the computer
+- Mixed-run interpretation:
+8 records: 4 succeeded 4 failed
+Errors were: INVALID_NUMBER twice, DIVISION_BY_ZERO, and UNKNOWN_OPERATION
+The batch continued to process inputs even after errors to produce later successful results
+- Python version and Docker environment:
+python:3.11-slim
+Docker: Podman 4.9.3
+
+Evidence files:
+evidence/docker/normal-results.csv
+evidence/docker/mixed-results.csv
+evidence/docker/mixed-run.txt
 
 ## 5. Container checks in CI during development
 
