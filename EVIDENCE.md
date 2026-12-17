@@ -196,10 +196,28 @@ evidence/docker/mixed-run.txt
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run:(sccm-4910)
+URL: https://github.com/samtolkien/calculator/actions/runs/50122843863
+Hash: e8629f106f26b6964f7cede354beba71c2b6bde8
+Saved files:
+evidence/r11-log.txt
+evidence/r11-summary.png
+
+- Test gate, image build and smoke-test outcomes:
+The workflow ran bash ./check.sh and all 7 tests passed
+Docker image successfully built with tag calculator:ci
+Smoke test ran successfully - processed 3 records, 3 succeeded 0 failed
+GitHub actions run completed successfully
+- Smoke fixture and expected-output check:
+Input file: docker-smoke/input.csv  Contains add multiply and divide calculations
+Expected output file: docker-smoke/expected.csv
+Smoke test script file: docker-smoke/smoke-test.sh  Compares the generated CSV against the expected CSV using diff
+ 
+- Failure handling:
+Smoke test script uses set -e so it stops when a command fails
+If the docker container fails, smoke test fails
+If generated csv is different to the expected csv, diff returns a non zero status
+This causes GitHub actions job to fail, this prevents an incorrect result returning as successful 
 
 ## 6. Reproduction notes
 

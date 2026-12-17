@@ -1,0 +1,2 @@
+Run bash ./docker-smoke/smoke-test.sh
+Processed 3 records: 3 succeeded, 0 failed.
