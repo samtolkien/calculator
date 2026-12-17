@@ -31,9 +31,9 @@ evidence/pr-changes-testCalc.png
 evidence/pr-overview.png 
 evidence/pr-review-complete.png
 - Self-review:
-I have reviewed all 25 changed files, I checked my implementation and assessed whether my code meets the coursework's requirements, I did not find any issues, 
-no unrelated files were included. Key aspects that I checked were my self made tests, GitHub actions workflow and pre-commit hook.
- [what you checked in the diff and the outcome]
+I have reviewed all 25 changed files, I checked my implementation and assessed whether my code meets the coursework's requirements, I did not find any issues apart from one spelling
+mistake in EVIDENCE.md which I have corrected since. No unrelated files were included. Key aspects that I checked were my self made tests, GitHub actions workflow and pre-commit hook.
+
 
 ## 2. Test failure, diagnosis and fix
 
