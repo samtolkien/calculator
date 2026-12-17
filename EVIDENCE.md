@@ -18,8 +18,22 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 64837a0e0140198072c264f8bbe88bbb6d4c5ef3
 - Reused lab files, tests and examples: calculator.py / test_calculator.py / run.sh / check.sh
-- Feature branch and PR: coursework,  PR pending [name, URL and saved PR file in evidence/]
-- Self-review: Pending Step 4 [what you checked in the diff and the outcome]
+- Feature branch and PR: 
+branch: coursework
+Title: Coursework 
+PR #4 
+URL: https://github.com/samtolkien/calculator/pull/4
+Evidence: 
+evidence/pr-changes-batchCalc.png 
+evidence/pr-changes-ci.png 
+evidence/pr-changes-hook.png 
+evidence/pr-changes-testCalc.png 
+evidence/pr-overview.png 
+evidence/pr-review-complete.png
+- Self-review:
+I have reviewed all 25 changed files, I checked my implementation and assessed whether my code meets the coursework's requirements, I did not find any issues, 
+no unrelated files were included. Key aspects that I checked were my self made tests, GitHub actions workflow and pre-commit hook.
+ [what you checked in the diff and the outcome]
 
 ## 2. Test failure, diagnosis and fix
 
@@ -155,7 +169,7 @@ Output: evidence/mixed-results.csv
 Diagnostics: evidence/mixed-run.txt
 4 succeeded 4 failed
 Errors: 
-INALIDV_NUMBER x2
+INVALID_NUMBER x2
 DIVISION_BY_ZERO
 UNKNOWN_OPERATION
 
