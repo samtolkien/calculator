@@ -17,7 +17,7 @@ The calculator will continue to process other calculations even following errors
 - Keep the functionality of the original calculator 
 
 ## How to run the calculator
-cd~/h-drive/calculator
+cd ~/h-drive/calculator
 source /opt/python-venv/sccm-4910/bin/activate
 
 #Check python and pytest availability
@@ -86,9 +86,9 @@ Automated docker smoke test
 ChatGPT was used to explain concepts, documentation and errors, develop ideas and suggest investigations.
 In particular, AI was used to help understand the coursework requirements, explain programming and development concepts.
 
-
-All implementation and testing work was completed independently
 Assessed code, tests, Docker/CI configuration, scripts, hooks and reflection was done by myself.
+
+I checked AI suggestions against coursework requirements, I verified my implementation through my own tests, command line runs, container testing and CI  results.
 
 #Acknowledgement of lab material:
 #What was made in labs:

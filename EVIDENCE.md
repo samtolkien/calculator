@@ -221,9 +221,10 @@ This causes GitHub actions job to fail, this prevents an incorrect result return
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: fcee9b0
+- Documented setup and commands tried: README.md set up instructions. This includes environment activation, test commands, batch processing and docker commands
+- Outcome and any limitations: All 7 tests passed, normal batch processing resulted in 6 successful results, mixed bath processing resulted in 4 successful 4 failed,
+Docker runs and smoke tests passed. Pre-commit hook was verified.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
